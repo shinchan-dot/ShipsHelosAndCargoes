@@ -58,9 +58,6 @@ namespace SaccFlightAndVehicles
         private bool InEditor = true;
         private VRCPlayerApi localPlayer;
         [System.NonSerializedAttribute] public VRCPlayerApi SeatedPlayer;
-        //====
-        public string SeatedPlayerName;
-        //====
         private bool DoVoiceVolumeChange = true;
         [System.NonSerializedAttribute] public VRCStation Station;
         [System.NonSerializedAttribute] public bool Fake;//'Fake' exit from seat disables stuf flike seat adjuster, used for pilot swapping
@@ -122,9 +119,6 @@ namespace SaccFlightAndVehicles
                 DoVoiceVolumeChange = EntityControl.DoVoiceVolumeChange;
                 EntityControl.SeatedPlayers[ThisStationID] = player.playerId;
                 SeatedPlayer = player;
-                //====
-                SeatedPlayerName = SeatedPlayer.displayName;
-                //====
                 if (player.isLocal)
                 {
                     EntityControl.MySeatIsExternal = ThisSeatExternal;

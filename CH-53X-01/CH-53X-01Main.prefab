@@ -175,7 +175,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &2795857446403102409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -529,7 +528,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &8637895758249771024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2315,7 +2313,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &7097154922583286840
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2909,6 +2906,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   DFUNCText: {fileID: 2058508102040509106}
+  OKColor: {r: 0.6666666, g: 1, b: 0, a: 1}
+  NGColor: {r: 1, g: 0.3, b: 0.3, a: 1}
   OKSound: {fileID: 7896090713602201413}
   NGSound: {fileID: 8062756164057885381}
   LogText: {fileID: 0}
@@ -8947,7 +8946,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &5556088269320588916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19348,19 +19346,19 @@ MonoBehaviour:
   PitchStrength: 1.6
   PitchThrustVecMulti: 1
   PitchFriction: 2
-  PitchConstantFriction: 6
+  PitchConstantFriction: 8
   PitchResponse: 40
   ReversingPitchStrengthMulti: 2
   YawStrength: 1
   YawThrustVecMulti: 1
   YawFriction: 25
-  YawConstantFriction: 6
+  YawConstantFriction: 8
   YawResponse: 40
   ReversingYawStrengthMulti: 2.4
   RollStrength: 4
   RollThrustVecMulti: 1
   RollFriction: 0.2
-  RollConstantFriction: 2.1
+  RollConstantFriction: 2.8
   RollResponse: 40
   ReversingRollStrengthMulti: 1.6
   PitchDownStrMulti: 1
@@ -19445,7 +19443,7 @@ MonoBehaviour:
   GDamage: 20
   Crash_Damage_Speed: 2
   Crash_Death_Speed: 20
-  GroundEffectMaxDistance: 16
+  GroundEffectMaxDistance: 11
   GroundEffectStrength: 0.2
   GroundEffectLiftMax: 0.4
   VTOLAngleTurnRate: 10
@@ -47348,7 +47346,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &6691689282520270641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48003,7 +48000,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &5825957532867697832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55270,7 +55266,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &2489937766569197309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62608,6 +62603,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   DFUNCText: {fileID: 7953260105148646286}
+  OKColor: {r: 0.6666666, g: 1, b: 0, a: 1}
+  NGColor: {r: 1, g: 0.3, b: 0.3, a: 1}
   OKSound: {fileID: 7896090713602201413}
   NGSound: {fileID: 8062756164057885381}
   LogText: {fileID: 0}
@@ -69485,7 +69482,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &3974134726307146251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73044,7 +73040,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &6606739858445176674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80674,7 +80669,7 @@ ParticleSystem:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0}
         key1: {r: 1, g: 1, b: 1, a: 1}
-        key2: {r: 0, g: 0, b: 0, a: 1}
+        key2: {r: 0, g: 0, b: 0, a: 0.5019608}
         key3: {r: 0, g: 0, b: 0, a: 0.1254902}
         key4: {r: 0, g: 0, b: 0, a: 0.1254902}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -85056,7 +85051,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &916924650677863363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91841,7 +91835,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &8370938152055007560
 MonoBehaviour:
   m_ObjectHideFlags: 0

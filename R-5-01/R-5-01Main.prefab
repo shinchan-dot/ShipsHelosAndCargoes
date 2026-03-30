@@ -17866,7 +17866,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &7859079956556347300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19478,7 +19477,7 @@ ParticleSystem:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0}
         key1: {r: 1, g: 1, b: 1, a: 1}
-        key2: {r: 0, g: 0, b: 0, a: 1}
+        key2: {r: 0, g: 0, b: 0, a: 0.5019608}
         key3: {r: 0, g: 0, b: 0, a: 0.1254902}
         key4: {r: 0, g: 0, b: 0, a: 0.1254902}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -26952,7 +26951,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &6560639999240925128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27177,7 +27175,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &1214563229322937229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40141,6 +40138,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   DFUNCText: {fileID: 6530569719941133557}
+  OKColor: {r: 0.6666666, g: 1, b: 0, a: 1}
+  NGColor: {r: 1, g: 0.3, b: 0.3, a: 1}
   OKSound: {fileID: 7505381957200082063}
   NGSound: {fileID: 2774026221461061578}
   LogText: {fileID: 0}
@@ -41640,7 +41639,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &2574040855584920600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42597,6 +42595,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   DFUNCText: {fileID: 7068913523812826122}
+  OKColor: {r: 0.6666666, g: 1, b: 0, a: 1}
+  NGColor: {r: 1, g: 0.3, b: 0.3, a: 1}
   OKSound: {fileID: 7505381957200082063}
   NGSound: {fileID: 2774026221461061578}
   LogText: {fileID: 0}
@@ -42960,7 +42960,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &6964297453005583720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53331,7 +53330,7 @@ MonoBehaviour:
   GDamage: 22
   Crash_Damage_Speed: 2
   Crash_Death_Speed: 20
-  GroundEffectMaxDistance: 10
+  GroundEffectMaxDistance: 7
   GroundEffectStrength: 0.5
   GroundEffectLiftMax: 0.1
   VTOLAngleTurnRate: 10
@@ -58688,7 +58687,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &5424338774688406227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90721,7 +90719,6 @@ MonoBehaviour:
   Disable180Rotation: 0
   AnimBoolAnimator: {fileID: 0}
   AnimBoolOnEnter: 
-  SeatedPlayerName: 
 --- !u!114 &1355184391739359372
 MonoBehaviour:
   m_ObjectHideFlags: 0

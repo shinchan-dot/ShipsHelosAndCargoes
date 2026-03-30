@@ -21,6 +21,8 @@ namespace SaccFlightAndVehicles
         public LayerMask ShipLayer;
         public SaccEntity[] OtherEntities;
         public TMP_Text DFUNCText;
+        public Color OKColor;
+        public Color NGColor;
         public AudioSource OKSound;
         public AudioSource NGSound;
 
@@ -94,9 +96,12 @@ namespace SaccFlightAndVehicles
                 DFUNCText.text = BaseText + "\n" + Networking.GetOwner(ShipEntity.gameObject).displayName;
             }
 
-            // シールドON/OFF
             if (ShipEntity.IsOwner)
             {
+                // ダイヤルの文字色変更
+                DFUNCText.color = OKColor;
+
+                // シールドON/OFF
                 if (ShieldColliders.activeSelf)
                 {
                     ShieldColliders.SetActive(false);
@@ -104,6 +109,8 @@ namespace SaccFlightAndVehicles
             }
             else
             {
+                DFUNCText.color = NGColor;
+
                 if (!ShieldColliders.activeSelf)
                 {
                     ShieldColliders.SetActive(true);

@@ -115,7 +115,6 @@ namespace SaccFlightAndVehicles
         bool ImOnRadio = false;
         public void EnterVehicle()
         {
-            Debug.Log("====1");//====
             inVehicle = true;
             for (int i = 0; i < RadioSeats.Length; i++)
             {
@@ -125,40 +124,26 @@ namespace SaccFlightAndVehicles
                     break;
                 }
             }
-            Debug.Log("====2");//====
             UpdateChannelText();
             if (!ImOnRadio) { return; }
-            Debug.Log("====3");//====
             if (RadioBase)
             {
                 RadioBase.SetProgramVariable("MyRadioSetTimes", (int)RadioBase.GetProgramVariable("MyRadioSetTimes") + 1);
                 RadioBase.SetProgramVariable("MyRadio", this);
-                Debug.Log("====4");//====
                 //if not pilot, set my channel on radiobase to vehicle's and set back on exit
                 if (ForceChannel_b && (PassengerFunctionsControl ? PassengerFunctionsControl.Using : EntityControl.Using))
                 {
                     myPrevChannel = RadioBase.MyChannel;
                     ForceChannel_swapped = true;
                     RadioBase.SetChannel(ForceChannel);
-                    Debug.Log("====5");//====
                 }
-                else { NewChannel();
-                    Debug.Log("====6");//====
-                    Debug.Log("====PassengerFunctionsControl = " + PassengerFunctionsControl);//====
-                    if (PassengerFunctionsControl)
-                    {
-                        Debug.Log("====PassengerFunctionsControl.Using = " + PassengerFunctionsControl.Using);//====
-                    }
-                    Debug.Log("====EntityControl.Using = " + EntityControl.Using);//====
-                }
+                else { NewChannel(); }
                 UpdateChannel();
-                Debug.Log("====7");//====
             }
             if (DFUNCMODE && !controlsRunning && Piloting)
             {
                 controlsRunning = true;
                 Controls();
-                Debug.Log("====8");//====
             }
         }
         public void NewChannel()
