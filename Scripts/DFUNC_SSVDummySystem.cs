@@ -8,7 +8,7 @@ using VRC.Udon;
 
 namespace SaccFlightAndVehicles
 {
-    [UdonBehaviourSyncMode(BehaviourSyncMode.Continuous)]
+    [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
     public class DFUNC_SSVDummySystem : UdonSharpBehaviour
     {
         [SerializeField] UdonSharpBehaviour SAVControl;
@@ -167,6 +167,7 @@ namespace SaccFlightAndVehicles
         public void SFEXT_G_RespawnButton()
         {
             WaypointIndex = 0;
+            RequestSerialization();
             FloatScript.WaveHeight = Waypoints[WaypointIndex].WaveHeight;
         }
         private void LateUpdate()
@@ -343,6 +344,7 @@ namespace SaccFlightAndVehicles
                     {
                         WaypointIndex = 0;
                     }
+                    RequestSerialization();
                 }
 
                 /*
