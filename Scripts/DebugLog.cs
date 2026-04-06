@@ -36,9 +36,9 @@ public class DebugLog : UdonSharpBehaviour
         DebugLogText.text += "\nDDG51 WaypointIndex=" + DDG51_Dummy.WaypointIndex;
         DebugLogText.text += "\n";
         DebugLogText.text += "\nDDG51 OnBoardCollider owner=" + Networking.GetOwner(DDG51_OnBoardCollider.gameObject).displayName;
-        DebugLogText.text += "\n";
-        DebugLogText.text += "\nDDG51 RadioZone Channnel=" + DDG51_RadioZone.Channel;
-        DebugLogText.text += "\nR-5(0) Radio Channnel=" + R5_0_Radio.Channel;
+        //DebugLogText.text += "\n";
+        //DebugLogText.text += "\nDDG51 RadioZone Channnel=" + DDG51_RadioZone.Channel;
+        //DebugLogText.text += "\nR-5(0) Radio Channnel=" + R5_0_Radio.Channel;
         DebugLogText.text += "\n";
         DebugLogText.text += "\nCargo1 owner=" + Networking.GetOwner(Cargo1).displayName;
     }
