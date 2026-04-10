@@ -7,7 +7,7 @@ using VRC.Udon;
 namespace SaccFlightAndVehicles
 {
     // ダミーシステムの経由地
-    [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
+    [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
     public class Waypoint : UdonSharpBehaviour
     {
         [Tooltip("経由地の位置　ゼロならオブジェクト位置を使う")]
