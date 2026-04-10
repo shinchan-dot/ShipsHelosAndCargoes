@@ -25,17 +25,18 @@ public class DebugLog : UdonSharpBehaviour
     private void Update()
     {
         DebugLogText.text = "";
-        DebugLogText.text += "DDG51 SaccEntity Owner=" + Networking.GetOwner(DDG51_Entity.gameObject).displayName;
-        DebugLogText.text += "\nDDG51 SaccEntity.Using=" + DDG51_Entity.Using;
-        DebugLogText.text += "\nDDG51 SaccEntity.Occupied=" + DDG51_Entity.Occupied;
-        DebugLogText.text += "\nDDG51 SaccEntity.PlayersInside=" + DDG51_Entity.PlayersInside;
-        DebugLogText.text += "\nDDG51 SaccEntity._dead=" + DDG51_Entity._dead;
+        DebugLogText.text += "DDG51";
+        DebugLogText.text += "\nSaccEntity Owner=" + Networking.GetOwner(DDG51_Entity.gameObject).displayName;
+        DebugLogText.text += "\nSaccEntity.Using=" + DDG51_Entity.Using;
+        DebugLogText.text += "\nSaccEntity.Occupied=" + DDG51_Entity.Occupied;
+        DebugLogText.text += "\nSaccEntity.PlayersInside=" + DDG51_Entity.PlayersInside;
+        DebugLogText.text += "\nSaccEntity._dead=" + DDG51_Entity._dead;
+        DebugLogText.text += "\nSaccSeaVehicle.EngineOn=" + DDG51_SeaVehicle.EngineOn;
         DebugLogText.text += "\n";
-        DebugLogText.text += "\nDDG51 EngineOn=" + DDG51_SeaVehicle.EngineOn;
-        DebugLogText.text += "\nDDG51 Cruise=" + DDG51_Dummy.Cruise;
-        DebugLogText.text += "\nDDG51 WaypointIndex=" + DDG51_Dummy.WaypointIndex;
+        DebugLogText.text += "\nDummy";
+        DebugLogText.text += "\n" + DDG51_Dummy.LogString;
         DebugLogText.text += "\n";
-        DebugLogText.text += "\nDDG51 OnBoardCollider owner=" + Networking.GetOwner(DDG51_OnBoardCollider.gameObject).displayName;
+        DebugLogText.text += "\nOnBoardCollider owner=" + Networking.GetOwner(DDG51_OnBoardCollider.gameObject).displayName;
         //DebugLogText.text += "\n";
         //DebugLogText.text += "\nDDG51 RadioZone Channnel=" + DDG51_RadioZone.Channel;
         //DebugLogText.text += "\nR-5(0) Radio Channnel=" + R5_0_Radio.Channel;
