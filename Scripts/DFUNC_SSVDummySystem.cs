@@ -1,10 +1,5 @@
-﻿
-using TMPro;
-using UdonSharp;
+﻿using UdonSharp;
 using UnityEngine;
-using UnityEngine.UI;
-using VRC.SDKBase;
-using VRC.Udon;
 
 namespace SaccFlightAndVehicles
 {
@@ -12,10 +7,6 @@ namespace SaccFlightAndVehicles
     public class DFUNC_SSVDummySystem : UdonSharpBehaviour
     {
         [SerializeField] UdonSharpBehaviour SAVControl;
-        [Tooltip("Object enabled when function is active (used on MFD)")]
-        public GameObject Dial_Funcon;
-        public bool AllowCruiseGrounded;
-        public Text HUDText_knotstarget;
         [Tooltip("Conversion from meters/s")]
         [SerializeField] private float speedMultiplier = 1.9438445f;
         public SAV_FloatScript FloatScript;
@@ -59,69 +50,28 @@ namespace SaccFlightAndVehicles
         [System.NonSerializedAttribute] public int DialPosition = -999;
         [System.NonSerializedAttribute] public SaccEntity EntityControl;
         [System.NonSerializedAttribute] public SAV_PassengerFunctionsController PassengerFunctionsControl;
-        private bool TriggerLastFrame;
         private Transform VehicleTransform;
-        private VRCPlayerApi localPlayer;
-        private float CruiseTemp;
-        private float SpeedZeroPoint;
-        private float TriggerTapTime = 0;
         public bool Cruise;
-        private float Cruiselastframeerror;
         private bool func_active;
-        private bool Selected;
         private bool Piloting;
         private bool EngineOn;
-        private bool InVTOL;
-        private bool InReverse;
         private bool InVR;
         private bool CruiseThrottleOverridden;
-        private Transform ControlsRoot;
         [System.NonSerializedAttribute] public float SetSpeed;
         private Rigidbody VehicleRigidbody;
         [UdonSynced(UdonSyncMode.None)] private float CurrentSpeed; //これを同期しないとオーナー変更時に速度ゼロ扱いで急加速する
 
-        public TMP_Text LogText;
+        public string LogString;
 
         public void SFEXT_L_EntityStart()
         {
-            localPlayer = Networking.LocalPlayer;
             InVR = EntityControl.InVR;
-            ControlsRoot = (Transform)SAVControl.GetProgramVariable("ControlsRoot");
             VehicleRigidbody = (Rigidbody)SAVControl.GetProgramVariable("VehicleRigidbody");
             VehicleTransform = EntityControl.transform;
-            if (Dial_Funcon) Dial_Funcon.SetActive(false);
 
             FloatScript.WaveHeight = Waypoints[WaypointIndex].WaveHeight;
 
             SAVControl.SendCustomEvent("SetEngineOn");
-        }
-        public void DFUNC_Selected()
-        {
-            TriggerLastFrame = true;
-            gameObject.SetActive(true);
-            Selected = true;
-        }
-        public void DFUNC_Deselected()
-        {
-            if (!Cruise) { gameObject.SetActive(false); }
-            Selected = false;
-        }
-        public void SFEXT_O_PilotEnter()
-        {
-            if (Dial_Funcon) Dial_Funcon.SetActive(Cruise);
-            Piloting = true;
-            if (HUDText_knotstarget) { HUDText_knotstarget.text = string.Empty; }
-            InVR = EntityControl.InVR;
-        }
-        public void SFEXT_P_PassengerEnter()
-        {
-            if (Dial_Funcon) Dial_Funcon.SetActive(Cruise);
-            if (HUDText_knotstarget) { HUDText_knotstarget.text = string.Empty; }
-        }
-        public void SFEXT_O_PilotExit()
-        {
-            Piloting = false;
-            Selected = false;
         }
         public void SFEXT_G_EngineOn()
         {
@@ -130,152 +80,32 @@ namespace SaccFlightAndVehicles
         public void SFEXT_G_EngineOff()
         {
             EngineOn = false;
-            gameObject.SetActive(false);
-            func_active = false;
-            if (Cruise)
-            {
-                SetCruiseOff();
-            }
         }
         public void SFEXT_G_Explode()
         {
-            //if (Cruise)
-            //{ SetCruiseOff(); }
+            WaypointIndex = 0;
+            RequestSerialization();
+            FloatScript.WaveHeight = Waypoints[WaypointIndex].WaveHeight;
+            SAVControl.SendCustomEvent("SetEngineOn");
         }
-        public void SFEXT_G_TouchDown()
-        {
-            if (Cruise && !AllowCruiseGrounded)
-            { SetCruiseOff(); }
-        }
-        public void SFEXT_O_EnterVTOL()
-        {
-            if (Cruise)
-            { SetCruiseOff(); }
-            InVTOL = true;
-        }
-        public void SFEXT_O_ExitVTOL()
-        { InVTOL = false; }
-        public void SFEXT_O_StartReversing()
-        {
-            if (Cruise)
-            { SetCruiseOff(); }
-            InReverse = true;
-        }
-        public void SFEXT_O_StopReversing()
-        { InReverse = false; }
-
         public void SFEXT_G_RespawnButton()
         {
             WaypointIndex = 0;
             RequestSerialization();
             FloatScript.WaveHeight = Waypoints[WaypointIndex].WaveHeight;
-        }
-        private void LateUpdate()
-        {
-            if (EngineOn)
-            {
-                if (InVR)
-                {
-                    if (Selected)
-                    {
-                        float Trigger;
-                        if (LeftDial)
-                        { Trigger = Input.GetAxisRaw("Oculus_CrossPlatform_PrimaryIndexTrigger"); }
-                        else
-                        { Trigger = Input.GetAxisRaw("Oculus_CrossPlatform_SecondaryIndexTrigger"); }
-
-                        if (Trigger > 0.75)
-                        {
-                            //for setting speed in VR
-                            Vector3 handpos = ControlsRoot.position -
-                            (LeftDial
-                            ? localPlayer.GetTrackingData(VRCPlayerApi.TrackingDataType.LeftHand).position
-                            : localPlayer.GetTrackingData(VRCPlayerApi.TrackingDataType.RightHand).position);
-                            handpos = ControlsRoot.InverseTransformDirection(handpos);
-
-                            //enable and disable
-                            if (!TriggerLastFrame)
-                            {
-                                if (!Cruise)
-                                {
-                                    if ((!(bool)SAVControl.GetProgramVariable("Taxiing") || AllowCruiseGrounded) && !InVTOL && !InReverse)
-                                    { SetCruiseOn(); }
-                                }
-                                if (Time.time - TriggerTapTime < .4f)//double tap detected, turn off cruise
-                                {
-                                    SetCruiseOff();
-                                }
-                                //SpeedZeroPoint = handpos.z;
-                                //CruiseTemp = SetSpeed;
-                                TriggerTapTime = Time.time;
-                            }
-                            //float SpeedDifference = (SpeedZeroPoint - handpos.z) * 250;
-                            //SetSpeed = Mathf.Max(CruiseTemp + SpeedDifference, 0);
-
-                            TriggerLastFrame = true;
-                        }
-                        else { TriggerLastFrame = false; }
-                    }
-                }
-                else
-                {
-                    bool ShiftCtrl = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.LeftControl);
-                    if (ShiftCtrl)
-                    {
-                        /*
-                        if (CruiseThrottleOverridden)
-                        {
-                            SAVControl.SetProgramVariable("ThrottleOverridden", (int)SAVControl.GetProgramVariable("ThrottleOverridden") - 1);
-                            CruiseThrottleOverridden = false;
-                        }
-                        if (CruiseRudderOverridden)
-                        {
-                            SAVControl.SetProgramVariable("JoystickOverridden", (int)SAVControl.GetProgramVariable("JoystickOverridden") - 1);
-                            CruiseRudderOverridden = false;
-                        }
-                        */
-                    }
-                    else
-                    {
-                        if (Cruise)
-                        {
-                            if (!CruiseThrottleOverridden)
-                            {
-                                SAVControl.SetProgramVariable("ThrottleOverridden", (int)SAVControl.GetProgramVariable("ThrottleOverridden") + 1);
-                                CruiseThrottleOverridden = true;
-                            }
-                            if (!CruiseRudderOverridden)
-                            {
-                                SAVControl.SetProgramVariable("JoystickOverridden", (int)SAVControl.GetProgramVariable("JoystickOverridden") + 1);
-                                CruiseRudderOverridden = true;
-                            }
-                        }
-                    }
-                }
-                float DeltaTime = Time.deltaTime;
-                float equals = Input.GetKey(KeyCode.Equals) ? DeltaTime * 10 : 0;
-                float minus = Input.GetKey(KeyCode.Minus) ? DeltaTime * 10 : 0;
-                float shiftF = (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) ? 3f : 1f;
-                SetSpeed = Mathf.Max(SetSpeed + ((equals - minus) * shiftF), 0);
-            }
-            else
-            {
-                SAVControl.SendCustomEvent("SetEngineOn");
-            }
-            if (Cruise)
-            {
-                if (HUDText_knotstarget) { HUDText_knotstarget.text = (SetSpeed * speedMultiplier).ToString("F0"); }
-            }
+            SAVControl.SendCustomEvent("SetEngineOn");
         }
         float lastframeerror;
         void FixedUpdate()
         {
-            if (LogText)
-            {
-                LogText.text = "SetSpeed " + SetSpeed;
-                LogText.text += "\nCurrentSpeed " + CurrentSpeed;
-                LogText.text += "\nWaveHeight " + Waypoints[WaypointIndex].WaveHeight + " / " + FloatScript.WaveHeight;
-            }
+            LogString = "func_active=" + func_active;
+            LogString += "\nPiloting= " + Piloting;
+            LogString += "\nCruise=" + Cruise;
+            LogString += "\nWaypointIndex=" + WaypointIndex;
+            LogString += "\nSetSpeed=" + SetSpeed;
+            LogString += "\nCurrentSpeed=" + CurrentSpeed;
+            LogString += "\nWaveHeight " + Waypoints[WaypointIndex].WaveHeight + " / " + FloatScript.WaveHeight;
+            LogString += "\nTaxiing=" + (bool)SAVControl.GetProgramVariable("Taxiing");
 
             if (EntityControl.IsOwner && func_active)
             {
@@ -346,33 +176,18 @@ namespace SaccFlightAndVehicles
                     }
                     RequestSerialization();
                 }
-
-                /*
-                if (!(bool)SAVControl.GetProgramVariable("Piloting"))
-                {
-                    SAVControl.SendCustomEvent("SFEXT_O_PilotEnter");
-                }
-                */
             }
 
-            if (!Cruise && (!(bool)SAVControl.GetProgramVariable("Taxiing") || AllowCruiseGrounded) && !InVTOL && !InReverse)
+            if (!EngineOn)
+            {
+                SAVControl.SendCustomEvent("SetEngineOn");
+            }
+            if (!Cruise)
             {
                 Piloting = true;
                 SetCruiseOn();
             }
             JoystickOverridden = (int)SAVControl.GetProgramVariable("JoystickOverridden");
-        }
-        public void KeyboardInput()
-        {
-            if (!Cruise)
-            {
-                if ((!(bool)SAVControl.GetProgramVariable("Taxiing") || AllowCruiseGrounded) && !InVTOL && !InReverse)
-                { SetCruiseOn(); }
-            }
-            else
-            {
-                SetCruiseOff();
-            }
         }
         public void SetCruiseOn()
         {
@@ -396,72 +211,7 @@ namespace SaccFlightAndVehicles
             }
             SetSpeed = (float)SAVControl.GetProgramVariable("AirSpeed");
             Cruise = true;
-            if (Dial_Funcon) { Dial_Funcon.SetActive(true); }
             EntityControl.SendEventToExtensions("SFEXT_O_CruiseEnabled");
-        }
-        public void SetCruiseOff()
-        {
-            if (!Cruise) { return; }
-            if (Piloting)
-            {
-                func_active = false;
-                if (!InVR)
-                { gameObject.SetActive(false); }
-            }
-            if (CruiseThrottleOverridden)
-            {
-                SAVControl.SetProgramVariable("ThrottleOverridden", (int)SAVControl.GetProgramVariable("ThrottleOverridden") - 1);
-                CruiseThrottleOverridden = false;
-            }
-            if (CruiseRudderOverridden)
-            {
-                SAVControl.SetProgramVariable("JoystickOverridden", (int)SAVControl.GetProgramVariable("JoystickOverridden") - 1);
-                CruiseRudderOverridden = false;
-            }
-            SAVControl.SetProgramVariable("PlayerThrottle", (float)SAVControl.GetProgramVariable("ThrottleInput"));
-            Cruise = false;
-            if (Dial_Funcon) { Dial_Funcon.SetActive(false); }
-            if (HUDText_knotstarget) { HUDText_knotstarget.text = string.Empty; }
-            EntityControl.SendEventToExtensions("SFEXT_O_CruiseDisabled");
-        }
-        public void SFEXT_O_ThrottleDropped()
-        {
-            if (!CruiseThrottleOverridden && Cruise)
-            {
-                SAVControl.SetProgramVariable("ThrottleOverridden", (int)SAVControl.GetProgramVariable("ThrottleOverridden") + 1);
-                CruiseThrottleOverridden = true;
-            }
-        }
-        public void SFEXT_O_JoystickDropped()
-        {
-            if (!CruiseRudderOverridden && Cruise)
-            {
-                SAVControl.SetProgramVariable("JoystickOverridden", (int)SAVControl.GetProgramVariable("JoystickOverridden") + 1);
-                CruiseRudderOverridden = true;
-            }
-        }
-        public void SFEXT_O_ThrottleGrabbed()
-        {
-            if (CruiseThrottleOverridden)
-            {
-                SAVControl.SetProgramVariable("ThrottleOverridden", (int)SAVControl.GetProgramVariable("ThrottleOverridden") - 1);
-                CruiseThrottleOverridden = false;
-            }
-        }
-        public void SFEXT_O_JoystickGrabbed()
-        {
-            if (CruiseRudderOverridden)
-            {
-                SAVControl.SetProgramVariable("JoystickOverridden", (int)SAVControl.GetProgramVariable("JoystickOverridden") - 1);
-                CruiseRudderOverridden = false;
-            }
-        }
-        public void SFEXT_O_LoseOwnership()
-        {
-            //gameObject.SetActive(false);
-            //func_active = false;
-            //if (Cruise)
-            //{ SetCruiseOff(); }
         }
     }
 }
